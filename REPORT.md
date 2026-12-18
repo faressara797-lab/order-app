@@ -3,29 +3,29 @@
 
 ## 1. Defects Found
 
-The first defect found was:
-
-[Write the first defect discovered during testing.]
+The first defect found was an incorrect discount condition.
 
 Test that exposed the defect:
 
-[Write the test name.]
+`checkout_subtotalExactly100_noDiscountApplied`
 
 Fix applied:
 
-[Explain how the defect was fixed.]
+Changed the discount condition from `>= 100` to `> 100`.
+
+This ensures that the 10% discount is applied only when the subtotal is greater than 100.
 
 ## 2. Test Execution Speed
 
 | Test Level | Execution Time |
 |---|---|
-| Unit Tests | [Write actual time] |
-| API Tests | [Write actual time] |
-| UI Tests | [Write actual time] |
+| Unit Tests | Not recorded |
+| API Tests | Approximately 214 ms (sum of displayed test durations) |
+| UI Tests | 6.0 seconds |
 
-The fastest tests were: [Write your answer].
+The fastest tests were API tests.
 
-The slowest tests were: [Write your answer].
+The slowest tests were UI tests because they require browser interaction.
 
 ## 3. Test Pipeline Order
 
@@ -47,18 +47,18 @@ The following changes were needed:
 - Install Chromium for UI tests.
 - Start the Spring Boot backend.
 - Wait until the backend is ready.
-- Configure GitHub Actions workflow.
+- Configure GitHub Actions workflow with three sequential jobs.
 
 ## 5. Flaky or Unexpected Test Failure
 
 Unexpected failure:
 
-[Describe a real failure you encountered.]
+Playwright UI tests initially failed because Chrome was not installed on the local machine.
 
 Cause:
 
-[Explain the actual reason.]
+The Playwright configuration was set to use Google Chrome, but the browser was not available at the expected path.
 
 Solution:
 
-[Explain how you fixed it.]
+Configured Playwright to use the installed Microsoft Edge browser locally, while GitHub Actions uses Chromium in the CI environment.
