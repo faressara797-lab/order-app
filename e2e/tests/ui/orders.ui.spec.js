@@ -7,7 +7,7 @@ test.describe('Orders UI Tests', () => {
 
         await page.goto('/');
 
-        await page.getByLabel('Customer ID').fill('STUDENT_ID');
+        await page.getByLabel('Customer ID').fill('202310443');
 
         await page.getByLabel('Quantity').fill('2');
 

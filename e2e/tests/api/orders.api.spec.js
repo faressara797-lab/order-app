@@ -7,7 +7,7 @@ test.describe('Orders API Tests', () => {
 
         const response = await request.post('/api/orders', {
             data: {
-                customerId: 'C-1',
+                customerId: '202310443',
                 quantity: 2,
                 unitPrice: 30
             }
@@ -18,6 +18,7 @@ test.describe('Orders API Tests', () => {
         const order = await response.json();
 
         expect(order.id).toBeTruthy();
+        expect(order.customerId).toBe('202310443');
         expect(order.status).toBe('PAID');
         expect(order.total).toBe(60);
 
@@ -63,7 +64,7 @@ test.describe('Orders API Tests', () => {
 
         const createResponse = await request.post('/api/orders', {
             data: {
-                customerId: 'C-1',
+                customerId: '202310443',
                 quantity: 2,
                 unitPrice: 30
             }
@@ -82,7 +83,7 @@ test.describe('Orders API Tests', () => {
         const retrievedOrder = await getResponse.json();
 
         expect(retrievedOrder.id).toBe(createdOrder.id);
-        expect(retrievedOrder.customerId).toBe('C-1');
+        expect(retrievedOrder.customerId).toBe('202310443');
 
     });
 
